@@ -49,21 +49,28 @@ export function attachCollectingDots() {
       path.marker.classList.toggle("dot-arrived", scroll >= path.end);
       finalLeg?.marker.classList.toggle("dot-arrived", scroll >= finalLeg.end);
       const leg = finalLeg && scroll >= finalLeg.start ? finalLeg : path;
-      const { marker, from, to, start, end, spread, startScale, finalScale } = leg;
+      const { marker, from, to, start, end, bendLength, spread, startScale, finalScale } = leg;
       const hidden = scroll >= end;
       if (dot.hidden !== hidden) dot.hidden = hidden;
       if (hidden) continue;
 
-      const progress = clamp((scroll - start) / (end - start));
-      const across = smooth(clamp(progress / .88));
+      const distanceScrolled = scroll - start;
+      const progress = clamp(distanceScrolled / (end - start));
+      const across = smooth(clamp(distanceScrolled / bendLength));
       const arc = Math.sin(Math.PI * progress) ** 2;
-      const x = from.x + (to.x - from.x) * across + spread * arc;
-      const y = from.y + travel(progress, to.y - from.y) - 18 * arc;
+      const x = from.x + (to.x - from.x) * across - spread * arc;
+      const y = from.y + travel(progress, to.y - from.y) + 14 * Math.sin(Math.PI * across) + 8 * arc;
       const distance = Math.hypot(to.x - x, to.y - y);
       const scale = startScale + .20 * arc + (finalScale - startScale) * across;
       const opacity = smooth(clamp((distance - 5) / 10));
-      dot.style.opacity = opacity;
-      marker.style.setProperty("--landing", 1 - opacity);
+      if (path.opacity !== opacity) {
+        dot.style.opacity = opacity;
+        path.opacity = opacity;
+      }
+      if (leg.opacityAtMarker !== opacity) {
+        marker.style.setProperty("--landing", 1 - opacity);
+        leg.opacityAtMarker = opacity;
+      }
       dot.style.transform = `translate3d(${x}px,${y - viewportScroll}px,0) translate(-50%,-50%) scale(${scale})`;
     }
   }
@@ -105,7 +112,8 @@ export function attachCollectingDots() {
         to,
         start,
         end,
-        spread: (window.innerWidth < 620 ? 12 : 17) + index * 2,
+        bendLength: Math.min(146 + index * 5, (end - start) * .85),
+        spread: (window.innerWidth < 620 ? 7 : 12) + index * 1.5,
         startScale: 1,
         finalScale
       };
@@ -116,6 +124,7 @@ export function attachCollectingDots() {
           to: center(arrival),
           start: end + Math.min(24, (maxScroll - end) * .20),
           end: maxScroll,
+          bendLength: maxScroll - end,
           spread: 6,
           startScale: finalScale,
           finalScale
@@ -141,7 +150,7 @@ export function attachCollectingDots() {
       });
       return;
     }
-    origin.after(layer);
+    track.before(layer);
     measure();
     origin.dataset.animated = "";
   }

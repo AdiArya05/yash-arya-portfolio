@@ -23,82 +23,69 @@ export function renderPortfolioIntro(jsxRuntime, profile) {
     const logo = companyLink(jsxRuntime, company, index % 2 ? "second" : "first");
     return index ? [jsx("span", { className: "yash-intro-and", children: "&" }, `separator-${index}`), logo] : [logo];
   });
-  return jsxs("section", {
+  return jsx("section", {
     className: "yash-hero",
     "aria-labelledby": "yash-title",
-    children: [
-      jsxs("aside", {
-        className: "collecting-dots",
-        children: [
-          jsx("span", { className: "collecting-dots-label", children: profile.moniker }),
-          jsx("span", {
-            className: "collecting-dots-origin",
-            "aria-hidden": true,
-            children: experience.map(({ id }) => jsx("i", { "data-destination": id }, id))
-          })
-        ]
-      }),
-      jsxs("div", {
-        className: "yash-hero-copy",
-        children: [
-          jsxs("header", {
-            className: "yash-intro-heading",
-            children: [
-              jsx("span", {
-                className: "yash-portrait",
-                children: jsx("img", {
-                  src: profile.portrait,
-                  alt: "",
-                  width: 53,
-                  height: 53,
-                  decoding: "async"
+    children: jsxs("div", {
+      className: "yash-hero-copy",
+      children: [
+        jsxs("header", {
+          className: "yash-intro-heading",
+          children: [
+            jsx("span", {
+              className: "yash-portrait",
+              children: jsx("img", {
+                src: profile.portrait,
+                alt: "",
+                width: 53,
+                height: 53,
+                decoding: "async"
+              })
+            }),
+            jsx("h1", { id: "yash-title", children: profile.name }),
+            jsx("img", {
+              className: "yash-seal",
+              src: "/assets/yash-wax-seal.webp",
+              alt: "",
+              width: 84,
+              height: 84,
+              decoding: "async"
+            })
+          ]
+        }),
+        jsxs("div", {
+          className: "yash-intro-rows",
+          children: [
+            jsx("p", { className: "yash-intro-line yash-intro-text", children: profile.introduction }),
+            jsxs("div", {
+              className: "yash-intro-line yash-intro-role yash-intro-current",
+              children: [
+                jsx("span", { className: "yash-intro-text", children: `${profile.roles.current.role} @` }),
+                companyLink(jsxRuntime, profile.roles.current, "current")
+              ]
+            }),
+            jsxs("div", {
+              className: "yash-intro-line yash-intro-role yash-intro-previous",
+              children: [
+                jsx("span", { className: "yash-intro-text", children: "Prev. @" }),
+                ...previous
+              ]
+            }),
+            jsxs("p", {
+              className: "yash-intro-line collecting-dots",
+              children: [
+                jsx("span", { children: profile.moniker }),
+                jsx("span", {
+                  className: "collecting-dots-origin",
+                  "aria-hidden": true,
+                  children: experience.map(({ id }) => jsx("i", { "data-destination": id }, id))
                 })
-              }),
-              jsx("h1", { id: "yash-title", children: profile.name }),
-              jsx("button", {
-                className: "yash-seal",
-                type: "button",
-                "aria-label": "The story behind Collecting Dots",
-                popovertarget: "yash-seal-note",
-                children: jsx("img", { src: "/assets/yash-wax-seal.webp", alt: "", width: 84, height: 84, decoding: "async" })
-              })
-            ]
-          }),
-          jsxs("div", {
-            className: "yash-intro-rows",
-            children: [
-              jsx("p", { className: "yash-intro-line yash-intro-text", children: profile.introduction }),
-              jsxs("div", {
-                className: "yash-intro-line yash-intro-role yash-intro-current",
-                children: [
-                  jsx("span", { className: "yash-intro-text", children: `${profile.roles.current.role} @` }),
-                  companyLink(jsxRuntime, profile.roles.current, "current")
-                ]
-              }),
-              jsxs("div", {
-                className: "yash-intro-line yash-intro-role yash-intro-previous",
-                children: [
-                  jsx("span", { className: "yash-intro-text", children: "Prev. @" }),
-                  ...previous
-                ]
-              })
-            ]
-          })
-        ]
-      }),
-      jsxs("aside", {
-        id: "yash-seal-note",
-        className: "yash-seal-note",
-        popover: "auto",
-        role: "dialog",
-        "aria-labelledby": "yash-seal-note-title",
-        children: [
-          jsx("h2", { id: "yash-seal-note-title", children: profile.moniker }),
-          jsx("p", { children: "I grew up in Singapore and moved to Vancouver to study at UBC. I build AI agents for the revenue team at Klue." }),
-          jsx("button", { type: "button", popovertarget: "yash-seal-note", popovertargetaction: "hide", children: "Close" })
-        ]
-      })
-    ]
+              ]
+            })
+          ]
+        })
+      ]
+    })
   });
 }
 

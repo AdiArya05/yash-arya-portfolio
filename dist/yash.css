@@ -36,39 +36,21 @@
 }
 
 .collecting-dots {
-  position: absolute;
-  top: 2px;
-  right: calc(100% + 68px);
-  display: grid;
-  justify-items: start;
-  gap: 8px;
-  padding: 9px 12px 11px;
-  border: 1px solid #e2e8f1;
-  border-radius: 10px;
-  background: linear-gradient(170deg, #fff, #f2f6fc);
-  box-shadow: 0 2px 5px #20365809;
+  display: flex;
+  align-items: center;
+  gap: 14px;
   color: var(--folio-ink);
-  font: 400 18px/1.15 var(--title-font);
+  font: 400 var(--intro-size)/var(--intro-line-height) var(--title-font);
   white-space: nowrap;
 }
 .collecting-dots-origin {
-  position: relative;
-  justify-self: end;
   display: flex;
   align-items: center;
   gap: 7px;
 }
-.collecting-dots-origin::before {
-  position: absolute;
-  inset: 50% 3px auto;
-  height: 1px;
-  background: rgba(var(--path-blue-rgb), .23);
-  content: "";
-}
 .collecting-dots-origin i,
 .collecting-dots-flight i {
   display: block;
-  position: relative;
   width: 6px;
   height: 6px;
   flex: none;
@@ -85,15 +67,6 @@
 }
 .collecting-dots-flight i { position: absolute; top: 0; left: 0; }
 .collecting-dots-flight i[hidden] { display: none; }
-
-@media (max-width: 1023px) {
-  .collecting-dots {
-    position: relative;
-    inset: auto;
-    width: fit-content;
-    margin-bottom: 16px;
-  }
-}
 
 .yash-hero-copy {
   --intro-ink: #0c131b;
@@ -140,22 +113,14 @@
 }
 
 .yash-seal {
-  position: relative;
-  z-index: 2;
+  display: block;
   flex: none;
   width: clamp(64px, 8vw, 84px);
-  aspect-ratio: 1;
+  height: auto;
   margin-block: -19px;
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
   transform: rotate(-17deg);
-  transition: transform .2s ease;
+  pointer-events: none;
 }
-
-.yash-seal img { display: block; width: 100%; height: 100%; }
-.yash-seal:is(:hover, :focus-visible) { transform: rotate(-10deg) scale(1.04); }
 
 .yash-intro-rows {
   display: grid;
@@ -232,30 +197,10 @@
 .yash-company--second { --sticker-tilt: 3deg; height: 30px; }
 .yash-company:is(:hover, :focus-visible) { transform: translateY(-2px) rotate(0); }
 
-.yash-company:focus-visible,
-.yash-seal:focus-visible {
+.yash-company:focus-visible {
   outline: 2px solid var(--folio-blue);
   outline-offset: 3px;
 }
-
-.yash-seal-note {
-  position: fixed;
-  inset: 0;
-  width: min(360px, calc(100% - 32px));
-  margin: auto;
-  padding: 23px;
-  border: 1px solid #e3e3e3;
-  border-radius: 12px;
-  background: #fff;
-  color: #0c131b;
-  box-shadow: 0 12px 40px #0b131b26;
-  font: 500 16px/1.5 "Inter Display", var(--folio-sans);
-}
-
-.yash-seal-note::backdrop { background: #0b131b30; }
-.yash-seal-note h2 { margin: 0; font: 400 28px/1.1 var(--title-font); }
-.yash-seal-note p { margin: 8px 0 16px; }
-.yash-seal-note button { color: var(--folio-blue); font: inherit; cursor: pointer; }
 
 .yash-folio .folio-track { margin-top: 61px; }
 .yash-folio .tl-entry { scroll-margin-top: 72px; }
@@ -646,7 +591,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .yash-seal, .yash-company, .contact-dock, .contact-icon, .contact-label { transition: none; }
+  .yash-company, .contact-dock, .contact-icon, .contact-label { transition: none; }
   .contact-link:is(:hover, :focus-visible) .contact-icon { transform: none; }
   .project-peek, .preview-frame, .tl-case .case::before, .arrival-thumb, .arrival-thumb img { transition: none; }
 }
