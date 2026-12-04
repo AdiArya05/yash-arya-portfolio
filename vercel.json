@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/:study(sales-demo-agent|ai-router|spec2mcp|yappr|lindy|exploreable|fitsight|spectrumai|after-the-build)",
+      "destination": "/index.html"
+    }
+  ]
+}
